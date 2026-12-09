@@ -125,26 +125,70 @@ footer{max-width:760px;margin:10px auto 0;padding:0 18px 18px;font-size:.85rem;c
     "src": "Module 3"
    },
    {
-    "q": "After using your assessment results, you feel pressure to choose the 'right' career immediately. What does the course recommend?",
-    "a": "Narrow to two or three options, get real-world exposure, and set a decision timeline.",
+    "q": "You see a posting titled 'Growth Hacker.' How does the course say to understand what the role really is?",
+    "a": "Look past the title to the responsibilities, required skills, reporting structure and scope of the role.",
     "d": [
-     "Keep researching until every uncertainty is gone, then make your choice with full confidence.",
-     "Make a permanent choice right now so that you can stop worrying about the decision.",
-     "Avoid acting on anything until one of the assessment tools tells you which option is best."
+     "Assume it is a senior role because an unusual title usually signals more responsibility.",
+     "Skip it, because nontraditional job titles usually don't correspond to real, established roles.",
+     "Treat it as identical to every other marketing title, since employers use the terms interchangeably in their postings."
     ],
-    "why": "Movement creates information. The course suggests limiting options, seeking real-world exposure, setting a timeline and accepting incomplete information.",
+    "why": "Titles are not standardized, and creative titles often map to more traditional functional roles. Function, context and scope tell you more.",
+    "src": "Module 3"
+   },
+   {
+    "q": "A junior wants to become a Director of Marketing someday. Which role is best described as a stepping stone toward it?",
+    "a": "Marketing Coordinator",
+    "d": [
+     "Chief Marketing Officer",
+     "Vice President of Marketing",
+     "Director of Marketing at a larger company"
+    ],
+    "why": "Stepping-stone roles such as assistant, coordinator or analyst build the skills, credibility and network needed for senior roles.",
+    "src": "Module 3"
+   },
+   {
+    "q": "Which statement best describes the core competencies the course says career-ready people can articulate?",
+    "a": "Interpersonal, cognitive and applied skills that transfer across classes, jobs and organizations.",
+    "d": [
+     "Technical software skills that apply only to the specific job you hold right now at one company.",
+     "Personality traits you are born with, which employers screen for and training cannot change.",
+     "Grades and test scores that show how well you performed in the courses required for your degree."
+    ],
+    "why": "The course describes marketable, transferable skills in interpersonal, cognitive and applied areas, often called core competencies, and you build them in many settings.",
+    "src": "Module 1"
+   },
+   {
+    "q": "A student leads a club meeting and manages a part-time job schedule. What does the course say is the key to getting career value from these experiences?",
+    "a": "Recognizing which skills you are building, such as leadership and responsibility, so you can describe them.",
+    "d": [
+     "Listing as many activities as possible on your resume, since employers mostly count the number of activities.",
+     "Waiting until graduation to review them, because skills only count once your degree is complete.",
+     "Keeping them separate from your career plans, since campus and part-time work is not real experience."
+    ],
+    "why": "In the Gain & Develop Knowledge and Skills pillar, the key is not just participating but recognizing what you are building.",
+    "src": "Module 1"
+   },
+   {
+    "q": "Which VIPS element acts as your 'internal compass' for what feels meaningful and which trade-offs you will accept?",
+    "a": "Values",
+    "d": [
+     "Interests",
+     "Personality",
+     "Strengths"
+    ],
+    "why": "Values shape how you define success and the trade-offs you are willing, or unwilling, to make. Interests hold your attention, personality is how you show up and strengths are where you excel with less effort.",
     "src": "Module 2"
    },
    {
-    "q": "Which sequence describes how the course is designed to move you?",
-    "a": "Self-awareness, then exploration, then action, then success",
+    "q": "How can the non-negotiables you identified in Module 2 help you later?",
+    "a": "They guide how you evaluate offers and internships by helping you spot misalignment faster.",
     "d": [
-     "Action, then exploration, then self-awareness, then success",
-     "Exploration, then success, then action, then self-awareness",
-     "Success, then action, then self-awareness, then exploration"
+     "They replace salary research when you evaluate an offer, since values matter more than pay.",
+     "They tell employers which jobs you will accept, so that they don't waste time on you.",
+     "They are only useful for choosing a major and have little use after you declare."
     ],
-    "why": "The course builds on itself: understand, explore, practice, apply.",
-    "src": "Module 1"
+    "why": "Clear must-haves and deal-breakers help your brain filter opportunities, so you recognize misalignment sooner and decide with more confidence.",
+    "src": "Module 2"
    }
   ]
  }
@@ -403,11 +447,11 @@ function renderResults(){
 
 /* ---------- entry ---------- */
 function renderCheckIntro(){
-  var upto = D.module === 1 ? 'Module 1' : 'Modules 1 to ' + D.module;
+  var upto = D.module === 2 ? 'Module 1' : 'Modules 1 to ' + (D.module - 1);
   var need = Math.ceil(D.quiz.questions.length * D.passPct / 100);
   show(card([head('Cumulative check'),
     h('h1', {'data-focus':true, text:'Check your understanding'}),
-    h('p', {text:D.quiz.questions.length + ' questions on what you have learned so far (' + upto + '). The questions mix the new module with ideas from earlier ones, which is how knowledge sticks.'}),
+    h('p', {text: D.module === 1 ? (D.quiz.questions.length + ' questions on what you have learned in Module 1.') : (D.quiz.questions.length + ' questions: five on this module and two from each earlier module (' + upto + '). Revisiting earlier ideas is how knowledge sticks.')}),
     h('p', {text:"You'll see feedback after each question. Passing is " + D.passPct + '% (' + need + ' of ' + D.quiz.questions.length + '). You can retake the check as many times as you like.'}),
     h('div', {class:'btns'}, [h('button', {class:'btn', type:'button', text:'Start the check', onclick:startQuiz})])]));
 }
